@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Proyectos Técnicos</title>
+  <meta name="description" content="Galería asimétrica de proyectos tecnológicos utilizando Masonry CSS, Grid y Flexbox.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Skip link para Accesibilidad -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Header semántico con Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">⚡</span>
+        <h1>DevLab Vault</h1>
+      </div>
+      
+      <nav role="navigation" aria-label="Navegación principal de la galería">
+        <ul class="nav-links">
+          <li><a href="#proyectos" class="nav-item">Proyectos</a></li>
+          <li><a href="#tecnologias" class="nav-item">Tecnologías</a></li>
+          <li><a href="#recursos" class="nav-item">Recursos</a></li>
+          <li>
+            <button id="theme-toggle" class="theme-switch-btn" aria-label="Cambiar modo de color">
+              <span class="icon-sun">☀️</span>
+              <span class="icon-moon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="contenido-principal" role="main">
+    
+    <!-- Hero Section Vistoso -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-background-glow"></div>
+      <div class="hero-text">
+        <h2 id="hero-title" class="title-fluid">Innovación <br><span class="highlight text-gradient">en Código</span></h2>
+        <p class="subtitle-fluid">Explora nuestra colección de proyectos técnicos avanzados. Diseñados con precisión, estéticas modernas y estándares W3C implacables.</p>
+        <a href="#proyectos" class="btn-primary">Ver Portafolio ↓</a>
+      </div>
+    </section>
+
+    <!-- Galería Masonry -->
+    <section id="proyectos" class="gallery-wrapper" aria-label="Galería de Proyectos Técnicos">
+      <div class="filter-bar">
+        <h3 class="filter-title">Últimos Casos de Estudio</h3>
+      </div>
+
+      <div class="masonry-grid" aria-label="Lista de trabajos destacados">
+        
+        <!-- Proyecto 1: Clínica Veterinaria -->
+        <article class="project-card card-large">
+          <div class="card-cover bg-vet" aria-hidden="true" style="position: relative;">
+            <div class="author-badge">
+              <span class="author-icon">👨‍💻</span> 
+              <span>Anyelo Sulluchuco</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Clínica Veterinaria "Patitas Felices"</h3>
+            <p>Plataforma corporativa construida con un robusto <strong>Layout Híbrido</strong>. Implementa sección de servicios filtrada, diseño fluido y <em>Container Queries</em> avanzados para máxima adaptabilidad en cualquier dispositivo.</p>
+            <div class="tags">
+              <span class="tag">HTML5 Semántico</span>
+              <span class="tag">Container Queries</span>
+              <span class="tag">CSS Grid/Flexbox</span>
+            </div>
+            <a href="https://github.com/Sullit0/clinica-veterinaria-is093a" target="_blank" rel="noopener noreferrer" class="btn-readmore" aria-label="Ver Repositorio de Clínica Veterinaria">Ver Proyecto en Vivo 🚀</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Las TIC -->
+        <article class="project-card card-large" style="margin-top: 40px;">
+          <div class="card-cover bg-tic" aria-hidden="true" style="position: relative;">
+            <div class="author-badge">
+              <span class="author-icon">👨‍💻</span> 
+              <span>Angel Huaynate</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Portal "Las TIC"</h3>
+            <p>Portal web de difusión sobre Tecnologías de la Información. Destaca por su impecable calibración de <strong>Tipografía Fluida (clamp)</strong> y validación estricta 100% de accesibilidad bajo la norma WCAG 2.1 AA.</p>
+            <div class="tags"><span class="tag">Tipografía Funcional</span><span class="tag">A11y (WAVE)</span><span class="tag">Semantic UI</span></div>
+            <a href="https://github.com/GrilloCantorr/Semana02.1" target="_blank" rel="noopener noreferrer" class="btn-readmore" aria-label="Ver Repositorio de Las TIC">Ver Proyecto en Vivo 🚀</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo" class="site-footer">
+    <p>Proyecto Universitario | Galería de Proyectos Técnicos | IS093A</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

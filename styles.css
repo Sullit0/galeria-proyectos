@@ -1,0 +1,429 @@
+/* ================================================
+   RESET Y VARIABLES (Modo Claro por Defecto)
+   ================================================ */
+:root {
+  /* Fluid Typography - Escala calculada */
+  /* min_fs: 16px (320px) -> max_fs: 18px (1200px) */
+  --fs-base: clamp(1rem, 0.9545rem + 0.2273vw, 1.125rem);
+  --fs-h1:   clamp(2rem, 1.6364rem + 1.8182vw, 3rem);
+  --fs-h2:   clamp(1.5rem, 1.2273rem + 1.3636vw, 2.25rem);
+  --fs-h3:   clamp(1.25rem, 1.1591rem + 0.4545vw, 1.5rem);
+  
+  /* Fluid Spacing (sin px en contenedores) */
+  --space-unit: 1rem;
+  --space-xs: calc(var(--space-unit) * 0.5);
+  --space-sm: calc(var(--space-unit) * 1);
+  --space-md: calc(var(--space-unit) * 1.5);
+  --space-lg: calc(var(--space-unit) * 2);
+  --space-xl: calc(var(--space-unit) * 3);
+
+  /* Colores - Modo Claro */
+  --bg-main:       hsl(210, 20%, 98%);
+  --bg-surface:    hsl(0, 0%, 100%);
+  --bg-header:     hsla(0, 0%, 100%, 0.85);
+  --text-primary:  hsl(220, 30%, 15%);
+  --text-secondary:hsl(220, 20%, 40%);
+  --border-color:  hsl(220, 15%, 90%);
+  --accent-color:  hsl(250, 70%, 55%);
+  
+  --shadow-card:   0 10px 25px -5px hsla(220, 30%, 15%, 0.05);
+}
+
+/* ================================================
+   MODO OSCURO (MANUAL & DINÁMICO)
+   ================================================ */
+/* Se activa por defecto si el OS está oscuro, excepto si el botón forzó modo claro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-main:       hsl(222, 20%, 8%);
+    --bg-surface:    hsl(222, 18%, 13%);
+    --bg-header:     hsla(222, 20%, 8%, 0.85);
+    --text-primary:  hsl(210, 20%, 95%);
+    --text-secondary:hsl(210, 15%, 75%);
+    --border-color:  hsl(222, 15%, 20%);
+    --accent-color:  hsl(250, 80%, 75%);
+    --shadow-card:   0 10px 25px -5px hsla(0, 0%, 0%, 0.5);
+  }
+}
+
+/* Se activa si el botón forzó modo oscuro */
+:root[data-theme="dark"] {
+  --bg-main:       hsl(222, 20%, 8%);
+  --bg-surface:    hsl(222, 18%, 13%);
+  --bg-header:     hsla(222, 20%, 8%, 0.85);
+  --text-primary:  hsl(210, 20%, 95%);
+  --text-secondary:hsl(210, 15%, 75%);
+  --border-color:  hsl(222, 15%, 20%);
+  --accent-color:  hsl(250, 80%, 75%);
+  --shadow-card:   0 10px 25px -5px hsla(0, 0%, 0%, 0.5);
+}
+
+/* Estilos adicionales para el Switch */
+.theme-switch-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.1rem;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.theme-switch-btn:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-color);
+}
+:root[data-theme="dark"] .icon-moon { filter: brightness(1.2); }
+@media (prefers-color-scheme: dark) { 
+  :root:not([data-theme="light"]) .icon-moon { filter: brightness(1.2); }
+}
+
+:root[data-theme="dark"] .icon-sun { opacity: 0.3; }
+@media (prefers-color-scheme: dark) { 
+  :root:not([data-theme="light"]) .icon-sun { opacity: 0.3; }
+}
+
+:root[data-theme="light"] .icon-moon { opacity: 0.3; }
+:root[data-theme="light"] .icon-sun { filter: brightness(1.2); opacity: 1; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Para que rem escale bien */
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--fs-base);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  
+  /* Layout Híbrido: Grid como estructura general de la página */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100vh;
+  
+  /* Transiciones suaves de tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ================================================
+   ACCESIBILIDAD
+   ================================================ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  background: var(--accent-color);
+  color: var(--bg-surface);
+  padding: var(--space-sm);
+  border-radius: 4px;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* ================================================
+   HEADER Y NAVEGACIÓN
+   ================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.brand-logo { font-size: var(--fs-h3); }
+h1 { font-size: var(--fs-h3); font-weight: 800; }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-md);
+}
+
+.nav-item {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.nav-item:hover, .nav-item:focus {
+  color: var(--accent-color);
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ================================================
+   HERO SECTION
+   ================================================ */
+.hero-section {
+  position: relative;
+  padding-block: calc(var(--space-xl) * 2);
+  padding-inline: var(--space-md);
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.hero-background-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, hsla(250, 80%, 65%, 0.15) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding-block: var(--space-xl);
+  }
+  .hero-background-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+.title-fluid {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-color), hsl(280, 80%, 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle-fluid {
+  color: var(--text-secondary);
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-lg);
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--accent-color), hsl(280, 70%, 55%));
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px hsla(250, 70%, 55%, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px hsla(250, 70%, 55%, 0.6);
+}
+
+/* ================================================
+   GALERÍA MASONRY
+   ================================================ */
+.gallery-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-block: var(--space-lg);
+  padding-inline: var(--space-md);
+}
+
+.filter-bar {
+  display: flex;
+  margin-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--space-sm);
+}
+
+.filter-title {
+  font-size: var(--fs-h2);
+}
+
+/* MASONRY ASIMÉTRICO (SIN JS) */
+.masonry-grid {
+  /* Propiedad CSS nativa para Multi-column layout */
+  column-count: 1;
+  column-gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .masonry-grid { column-count: 2; }
+}
+/* El máximo ahora es 2 columnas, ya que solo hay 2 proyectos destacados */
+
+/* ================================================
+   TARJETAS (CARDS)
+   ================================================ */
+.project-card {
+  break-inside: avoid; /* Previene cortes en Masonry */
+  margin-bottom: var(--space-lg);
+  
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: var(--accent-color);
+  box-shadow: 0 15px 35px -5px hsla(250, 70%, 55%, 0.2);
+}
+
+/* Alturas asimétricas para portadas */
+.card-cover {
+  width: 100%;
+}
+.card-large .card-cover { height: 280px; }
+.card-medium .card-cover{ height: 200px; }
+
+/* Estilos de Autor */
+.author-badge {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.author-icon {
+  font-size: 1.1rem;
+}
+
+/* Clases para las portadas dinámicas con imágenes reales */
+.bg-vet { 
+  background-image: url('./assets/vet_clinic.png'); 
+  background-size: cover; 
+  background-position: center; 
+}
+.bg-tic { 
+  background-image: url('./assets/tic_portal.png'); 
+  background-size: cover; 
+  background-position: center top; 
+}
+
+/* Colores para las covers antiguas (como respaldo) */
+.card-content {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+}
+
+.card-content p {
+  color: var(--text-secondary);
+  font-size: 0.95em;
+}
+
+/* Flexbox utilizado para la fila de etiquetas (tags) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: auto; /* Empuja los tags al fondo si hay espacio extra */
+}
+
+.tag {
+  background-color: var(--border-color); /* usando el color de borde como bg tenue */
+  color: var(--text-primary);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.btn-readmore {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.btn-readmore:hover { opacity: 0.8; }
+
+/* ================================================
+   FOOTER
+   ================================================ */
+.site-footer {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85em;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
